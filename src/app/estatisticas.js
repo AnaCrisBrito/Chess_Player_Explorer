@@ -121,7 +121,6 @@ export default function TelaEstatisticas() {
         <View>
           <View style={styles.topo}>
             <Text style={styles.topoTexto}>CHESS PLAYER EXPLORER</Text>
-            <Text style={styles.topoTexto}>02 / 03</Text>
           </View>
 
           <View style={styles.cardDestaque}>

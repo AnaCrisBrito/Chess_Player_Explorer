@@ -95,7 +95,6 @@ export default function TelaPerfil() {
         <View>
           <View style={styles.topo}>
             <Text style={styles.topoTexto}>CHESS PLAYER EXPLORER</Text>
-            <Text style={styles.topoTexto}>01 / 03</Text>
           </View>
 
           <View style={styles.cardDestaque}>
