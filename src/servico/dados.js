@@ -2,10 +2,11 @@ import axios from 'axios';
 
 const req = axios.create({
   baseURL: 'https://api.chess.com/pub',
-  timeout: 10000,
+  timeout: 20000,
   headers: {
-    'Content-Type': 'application/json'
-  }
+    'Content-Type': 'application/json',
+    'User-Agent': 'ChessPlayerExplorer/1.0',
+  },
 });
 
 export async function buscarPerfil(username) {
