@@ -6,34 +6,45 @@ O projeto foi estruturado com foco em navegação entre telas, consumo de múlti
 
 ---
 
+## 📲 Download (Android)
+
+Você pode baixar e instalar o aplicativo diretamente no seu celular Android pela aba de Releases:
+
+👉 **[Baixar APK (v1.1.0)](https://github.com/AnaCrisBrito/Chess_Player_Explorer/releases/latest)**
+
+> **Observação:** Como o aplicativo não está publicado na Google Play, o Android solicitará permissão para instalar aplicativos de **fontes desconhecidas** durante a instalação.
+
+---
+
 ## ✨ Funcionalidades
 
 A partir de um único campo de busca na tela inicial, o usuário informa o `username` de um jogador e escolhe qual consulta deseja realizar:
 
 1. **Início (`00 / 03`)**
-   - Campo de pesquisa com validação de preenchimento (os botões permanecem desabilitados enquanto o campo estiver vazio).
+   - Campo de pesquisa com validação de preenchimento, os botões permanecem desabilitados enquanto o campo estiver vazio.
    - Navegação com passagem de parâmetros via **Expo Router**.
    - Layout responsivo adaptado para dispositivos móveis e visualização web.
 
 2. **Perfil do Jogador (`01 / 03`)**
    - Consome `GET /player/{username}`.
-   - Exibe avatar (com fallback para a inicial do nome), `username`, badge de título FIDE, nome completo, localização, número de seguidores e data de criação da conta.
+   - Exibe avatar, `username`, badge de título FIDE, nome completo, localização, número de seguidores e data de criação da conta.
    - Validação de formato de `username` e tratamento para jogador não encontrado (`404`) ou falhas de conexão.
 
 3. **Estatísticas (`02 / 03`)**
-   - Consome `GET /player/{username}/stats`.
+   - Consome `GET /player/{username}` e `GET /player/{username}/stats` em paralelo.
    - Apresenta os dados separados por modalidade (**Blitz**, **Bullet** e **Rapid**): rating atual, melhor rating, vitórias, derrotas e empates.
 
 4. **Histórico de Partidas (`03 / 03`)**
    - Consome `GET /player/{username}/games/archives` para listar os meses disponíveis.
-   - Ao selecionar um mês, consome `GET /player/{username}/games/{YYYY}/{MM}` para exibir as partidas do período com jogadores, ratings, resultado (`V`, `D`, `E`), modalidade e data.
+   - Ao selecionar um mês, consome `GET /player/{username}/games/{YYYY}/{MM}` para exibir as partidas do período com jogadores, ratings, resultado (`Vitória`, `Derrota`, `Empate`), modalidade, data e paginação (*Carregar mais partidas*).
+   - Ao tocar em uma partida, ela é aberta diretamente no site do **Chess.com**.
 
 ---
 
 ## 🛠️ Tecnologias Utilizadas
 
 - **[React Native](https://reactnative.dev/)** — Interface mobile nativa
-- **[Expo](https://expo.dev/)** — Ambiente de desenvolvimento e execução
+- **[Expo](https://expo.dev/)** — Ambiente de desenvolvimento, execução e build (EAS)
 - **[Expo Router](https://docs.expo.dev/router/introduction/)** — Navegação baseada em arquivos e passagem de parâmetros
 - **[Axios](https://axios-http.com/)** — Cliente HTTP para requisições à API
 - **[Chess.com Published-Data API](https://www.chess.com/news/view/published-data-api)** — API pública somente leitura (`https://api.chess.com/pub`)
@@ -59,14 +70,14 @@ O aplicativo adota um estilo minimalista com identidade própria (sem reproduzir
 
 | Elemento | Hex | Uso |
 | :--- | :--- | :--- |
-| Verde Principal | `#234B36` | Fundo da tela inicial e botão de retorno |
+| Verde Principal | `#234B36` | Fundo da tela inicial, splash screen e botão de retorno |
 | Verde Secundário | `#769656` | Badges de título e detalhes |
 | Fundo | `#F7F8F5` | Fundo das telas internas |
 | Branco | `#FFFFFF` | Cards e listas de dados |
 | Texto Principal | `#252A27` | Títulos e valores |
 | Destaque Perfil | `#E1ECC8` | Botão e cabeçalho da rota `01 / 03` |
 | Destaque Estatísticas | `#F5E6B3` | Botão e cabeçalho da rota `02 / 03` |
-| Destaque Partidas | `#DCE6EC` | Botão e cabeçalho da rota `03 / 03` |
+| Destaque Partidas | `#D8E4EC` | Botão e cabeçalho da rota `03 / 03` |
 
 ---
 
@@ -82,74 +93,30 @@ Chess/
 │   │   ├── estatisticas.js     # Tela de estatísticas por modalidade
 │   │   └── partidas.js         # Tela de histórico mensal de partidas
 │   ├── assets/
-│   │   └── board.png           # Imagem de fundo do tabuleiro
+│   │   ├── board.png           # Imagem de fundo do tabuleiro
+│   │   └── borad_capa.jpeg     # Ícone e imagem da tela de abertura (splash)
 │   ├── components/
-│   │   ├── BotaoConsulta.js    # Botão reutilizável da tela inicial
-│   │   └── ItemPartida.js      # Card de item da lista de partidas
-│   └── servico/
-│       └── dados.js            # Instância do Axios e funções da API
+│   │   └── botaoConsulta.js    # Botão reutilizável da tela inicial
+│   ├── servico/
+│   │   └── dados.js            # Instância do Axios e funções da API
+│   └── styles/
+│       └── estilosGlobais.js   # Estilos compartilhados entre as telas
 ├── app.json
+├── eas.json
 └── package.json
 ```
 
----
-
-## 🚀 Como Executar o Projeto
-
-### Pré-requisitos
-- [Node.js](https://nodejs.org/) instalado
-- Aplicativo **Expo Go** no celular (Android/iOS) ou um emulador configurado
-
-### Passo a passo
-
-1. **Clone o repositório:**
-   ```bash
-   git clone https://github.com/AnaCrisBrito/Chess_Player_Explorer.git
-   cd Chess
-   ```
-
-2. **Instale as dependências:**
-   ```bash
-   npm install
-   ```
-
-3. **Inicie o servidor do Expo:**
-   ```bash
-   npx expo start
-   ```
-
-4. **Abra o aplicativo:**
-   - **No celular:** escaneie o QR Code exibido no terminal usando o **Expo Go**.
-   - **No navegador:** pressione a tecla `w` no terminal.
-   - **No emulador Android:** pressione a tecla `a` no terminal.
-
----
-
-## 🧪 Sugestões de Jogadores para Teste
-
-- `hikaru` — GM (perfil completo com avatar, título e alto volume de partidas)
-- `magnuscarlsen` — GM
-- `gothamchess` — IM
-- `krikor` — GM brasileiro
-- `erik` — Perfil sem título FIDE (útil para testar fallback de campos opcionais)
-
----
-
-## 📄 Aviso Legal
-
-Este é um projeto independente com fins educacionais e de portfólio, sem afiliação oficial com o **Chess.com**. Todos os dados exibidos são públicos e obtidos diretamente da API oficial da plataforma.
-
----
-
 ## 👩‍💻 Autora
+
+Criado por **[Ana Cristina Brito](https://github.com/AnaCrisBrito)** — [Portfólio](https://anacrisbrito.github.io/Meu-portfolio/)
 
 <table>
   <tr>
     <td align="center">
-      <a href="https://github.com/SEU-USUARIO">
-        <img src="https://github.com/SEU-USUARIO.png" width="100px;" alt="Foto de Ana Cristina Brito no GitHub"/><br>
+      <a href="https://github.com/AnaCrisBrito">
+        <img src="https://github.com/AnaCrisBrito.png" width="100px;" alt="Foto de Ana Cristina Brito no GitHub"/><br>
         <sub>
-          <b>Ana Cristina Brito</b>
+          <b>@AnaCrisBrito</b>
         </sub>
       </a>
     </td>
