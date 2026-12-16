@@ -6,6 +6,12 @@ O projeto foi estruturado com foco em navegação entre telas, consumo de múlti
 
 ---
 
+## 📱 Telas do Aplicativo
+
+![Telas do Chess Player Explorer](./src/assets/preview.jpeg)
+
+---
+
 ## 📲 Download (Android)
 
 Você pode baixar e instalar o aplicativo diretamente no seu celular Android pela aba de Releases:
@@ -105,6 +111,7 @@ Chess/
 ├── eas.json
 └── package.json
 ```
+---
 
 ## 👩‍💻 Autora
 
