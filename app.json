@@ -2,36 +2,35 @@
   "expo": {
     "name": "Chess Player Explorer",
     "slug": "MeuApp",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "orientation": "portrait",
-    "icon": "./src/assets/borad_capa.jpeg",
+    "icon": "./src/assets/board_capa.jpeg",
     "scheme": "meuapp",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "icon": "./src/assets/borad_capa.jpeg"
+      "icon": "./src/assets/board_capa.jpeg"
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./src/assets/borad_capa.jpeg",
-        "backgroundImage": "./assets/images/android-icon-background.png",
-        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+        "backgroundColor": "#234B36",
+        "foregroundImage": "./src/assets/board_capa.jpeg"
       },
       "predictiveBackGestureEnabled": false,
       "package": "com.anacrisbrito.MeuApp"
     },
     "web": {
       "output": "server",
-      "favicon": "./src/assets/borad_capa.jpeg"
+      "favicon": "./src/assets/board_capa.jpeg"
     },
     "plugins": [
       "expo-router",
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#208AEF",
-          "image": "./assets/images/splash-icon.png",
-          "imageWidth": 76
+          "backgroundColor": "#234B36",
+          "image": "./src/assets/board_capa.jpeg",
+          "imageWidth": 220,
+          "resizeMode": "contain"
         }
       ],
       "expo-image",
